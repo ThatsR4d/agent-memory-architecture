@@ -1,0 +1,32 @@
+// OpenClaw memory search configuration
+// Place in: ~/.openclaw/openclaw.json (agents.defaults.memorySearch)
+{
+  "agents": {
+    "defaults": {
+      "memorySearch": {
+        "provider": "openai",  // OpenAI-compatible endpoint
+        "remote": {
+          "baseUrl": "http://localhost:1234/v1/",  // LM Studio
+          "apiKey": "lm-studio",
+          "batch": { "enabled": false }
+        },
+        "fallback": "none",
+        "model": "text-embedding-qwen3-embedding-0.6b",
+        "query": {
+          "minScore": 0.25,
+          "hybrid": {
+            "enabled": true,
+            "vectorWeight": 0.6,
+            "textWeight": 0.4,
+            "candidateMultiplier": 4,
+            "mmr": { "enabled": false },
+            "temporalDecay": { "enabled": false }
+          }
+        },
+        "experimental": { "sessionMemory": true },
+        "sources": ["memory", "sessions"],
+        "extraPaths": ["TOOLS.md", "USER.md", "SOUL.md", "AGENTS.md"]
+      }
+    }
+  }
+}
